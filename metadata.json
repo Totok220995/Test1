@@ -1,6 +1,6 @@
 {
-  "name": "WTP Monitor — Native Android APK",
-  "description": "Native Kotlin and Jetpack Compose Android port of WTP Monitor with GitHub Actions APK build workflow.",
+  "name": "Nusantara Express — Simulator Bus Indonesia 3D",
+  "description": "Game simulator bus AKAP Indonesia 3D berlatar DKI Jakarta dengan grafis PBR, cuaca sore emas & malam hujan, klakson telolet Basuri, serta build APK Android via GitHub Actions.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
