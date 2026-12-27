@@ -23,11 +23,12 @@ jobs:
 
       - name: Install web dependencies & build 3D game
         run: |
-          npm ci || npm install
+          npm install --no-audit --no-fund --legacy-peer-deps
           npx vite build --base=./
 
       - name: Copy game build into Android assets
         run: |
+          rm -rf dist/assets/aistudio
           rm -rf android-app/app/src/main/assets/www
           mkdir -p android-app/app/src/main/assets/www
           cp -r dist/. android-app/app/src/main/assets/www/

@@ -6,6 +6,19 @@ export type LiveryId = 'nusantara' | 'garuda' | 'bara';
 
 export type BlinkerMode = 'off' | 'left' | 'right' | 'hazard';
 
+export type MissionMode = 'free' | 'passenger' | 'time_attack';
+
+export type GraphicsQuality = 'high' | 'ultra';
+
+export type VehicleMode = 'bus' | 'train';
+
+export type JakartaDistrict =
+  | 'Jakarta Pusat'
+  | 'Jakarta Selatan'
+  | 'Jakarta Barat'
+  | 'Jakarta Utara'
+  | 'Jakarta Timur';
+
 export interface LiveryConfig {
   id: LiveryId;
   name: string;
@@ -25,7 +38,7 @@ export const LIVERIES: Record<LiveryId, LiveryConfig> = {
     id: 'nusantara',
     name: 'Sinar Nusantara',
     route: 'Kp. Rambutan – Tj. Priok',
-    destination: 'MONAS  •  TJ. PRIOK',
+    destination: 'BUNDARAN HI  •  MONAS',
     plate: 'B 7890 NST',
     primary: '#f4f6fa',
     secondary: '#0d3b66',
@@ -50,7 +63,7 @@ export const LIVERIES: Record<LiveryId, LiveryConfig> = {
   bara: {
     id: 'bara',
     name: 'Bara Express',
-    route: 'Lebak Bulus – Halim',
+    route: 'Blok M – Halim / Cawang',
     destination: 'SEMANGGI  •  CAWANG',
     plate: 'B 7204 BRX',
     primary: '#1a1d24',
@@ -59,6 +72,34 @@ export const LIVERIES: Record<LiveryId, LiveryConfig> = {
     stripe: '#ef4444',
     textDark: false,
     swatchHex: '#b91c1c',
+  },
+};
+
+export interface MissionConfig {
+  id: MissionMode;
+  label: string;
+  shortLabel: string;
+  description: string;
+}
+
+export const MISSION_MODES: Record<MissionMode, MissionConfig> = {
+  free: {
+    id: 'free',
+    label: 'Mode Bebas',
+    shortLabel: 'Bebas',
+    description: 'Jelajahi seluruh DKI Jakarta tanpa batas waktu',
+  },
+  passenger: {
+    id: 'passenger',
+    label: 'Rute Penumpang',
+    shortLabel: 'Penumpang',
+    description: 'Berhenti di halte tujuan untuk menaikkan penumpang',
+  },
+  time_attack: {
+    id: 'time_attack',
+    label: 'Kejar Waktu',
+    shortLabel: 'Waktu',
+    description: 'Capai pos checkpoint lintas wilayah sebelum waktu habis',
   },
 };
 
@@ -94,41 +135,41 @@ export const WEATHER_PRESETS: Record<WeatherMode, WeatherConfig> = {
     label: 'Sore Emas',
     shortLabel: 'Sore',
     fogColor: 0xd98a64,
-    fogDensity: 0.0022,
+    fogDensity: 0.00072,
     sunColor: 0xffb36b,
     sunIntensity: 3.1,
-    sunPos: [-90, 32, -160],
+    sunPos: [-120, 48, -180],
     hemiSky: 0x6c8ec9,
     hemiGround: 0x5c3c28,
     hemiIntensity: 1.05,
     rimColor: 0xffe2be,
-    rimIntensity: 1.1,
-    exposure: 1.08,
+    rimIntensity: 1.05,
+    exposure: 1.06,
     skyTop: '#1c2b4a',
     skyMid: '#7d4f6a',
     skyHorizon: '#f29f61',
     sunGlowColor: '#ffe0a3',
-    roadRoughness: 0.62,
+    roadRoughness: 0.58,
     roadWetness: 0.28,
     hasRain: false,
     defaultLightsOn: true,
-    envIntensity: 0.85,
+    envIntensity: 0.88,
   },
   night_rain: {
     id: 'night_rain',
     label: 'Malam Hujan',
     shortLabel: 'Hujan',
     fogColor: 0x0b1220,
-    fogDensity: 0.0038,
+    fogDensity: 0.00125,
     sunColor: 0x8fb4f5,
-    sunIntensity: 0.65,
-    sunPos: [50, 70, -100],
+    sunIntensity: 0.72,
+    sunPos: [60, 82, -110],
     hemiSky: 0x1d2d4a,
     hemiGround: 0x101319,
-    hemiIntensity: 0.75,
+    hemiIntensity: 0.82,
     rimColor: 0x688ed4,
-    rimIntensity: 0.6,
-    exposure: 1.05,
+    rimIntensity: 0.65,
+    exposure: 1.08,
     skyTop: '#04070e',
     skyMid: '#0b1426',
     skyHorizon: '#1a2740',
@@ -137,20 +178,20 @@ export const WEATHER_PRESETS: Record<WeatherMode, WeatherConfig> = {
     roadWetness: 0.92,
     hasRain: true,
     defaultLightsOn: true,
-    envIntensity: 0.55,
+    envIntensity: 0.6,
   },
   morning: {
     id: 'morning',
     label: 'Pagi Cerah',
     shortLabel: 'Pagi',
     fogColor: 0xbcd8ee,
-    fogDensity: 0.0018,
+    fogDensity: 0.00055,
     sunColor: 0xfff3d8,
-    sunIntensity: 3.0,
-    sunPos: [85, 95, -90],
+    sunIntensity: 3.05,
+    sunPos: [95, 115, -100],
     hemiSky: 0x8cc9f5,
     hemiGround: 0x4f6343,
-    hemiIntensity: 1.2,
+    hemiIntensity: 1.25,
     rimColor: 0xdff0ff,
     rimIntensity: 0.8,
     exposure: 1.0,
@@ -162,7 +203,7 @@ export const WEATHER_PRESETS: Record<WeatherMode, WeatherConfig> = {
     roadWetness: 0.05,
     hasRain: false,
     defaultLightsOn: false,
-    envIntensity: 0.95,
+    envIntensity: 0.96,
   },
 };
 
@@ -172,6 +213,21 @@ export interface InputState {
   left: boolean;
   right: boolean;
   handbrake: boolean;
+}
+
+export interface MissionSnapshot {
+  mode: MissionMode;
+  activeLabel: string;
+  targetLandmarkId: string | null;
+  targetLandmarkName: string;
+  targetDistrict: JakartaDistrict | null;
+  targetDistM: number;
+  stopsCompleted: number;
+  passengersCarried: number;
+  boardingProgress: number; // 0..1 while stopped at halte
+  timeRemainingSec: number; // for time_attack
+  timeExpired: boolean;
+  routePoints: Array<{ x: number; z: number }>; // GPS polyline in world coords
 }
 
 export interface HudSnapshot {
@@ -193,22 +249,49 @@ export interface HudSnapshot {
   camera: CameraMode;
   weather: WeatherMode;
   livery: LiveryId;
+  quality: GraphicsQuality;
   muted: boolean;
   isPlaying: boolean;
   isCrashed: boolean;
   isSoftwareGl: boolean;
   fps: number;
+  // Open-world DKI Jakarta positional & navigation telemetry
+  busX: number;
+  busZ: number;
+  busHeading: number; // radians, 0 = North (-Z)
+  currentDistrict: JakartaDistrict;
+  currentStreet: string;
+  waypointLandmarkId: string | null;
   nextLandmark: string;
   nextLandmarkDistM: number;
-  steerAngle: number; // -1..1 for visual steering indicator
+  steerAngle: number; // -1..1
+  mission: MissionSnapshot;
+  isMapOpen: boolean;
+  vehicleMode: VehicleMode;
+  customBusGlbName: string | null;
+  customTrainGlbName: string | null;
+  train: {
+    lineId: string;
+    lineName: string;
+    speedKmh: number;
+    nextStationName: string;
+    nextStationDistM: number;
+    atStation: boolean;
+    doorsOpen: boolean;
+    stopsServed: number;
+    passengers: number;
+  };
 }
 
 export interface PersistedProgress {
   totalKm: number;
   totalFareRp: number;
   bestRunKm: number;
+  bestTimeStops: number;
   livery: LiveryId;
   weather: WeatherMode;
+  missionMode: MissionMode;
+  quality: GraphicsQuality;
   muted: boolean;
 }
 
@@ -223,14 +306,21 @@ export function loadProgress(): PersistedProgress {
         totalKm: typeof parsed.totalKm === 'number' ? parsed.totalKm : 0,
         totalFareRp: typeof parsed.totalFareRp === 'number' ? parsed.totalFareRp : 0,
         bestRunKm: typeof parsed.bestRunKm === 'number' ? parsed.bestRunKm : 0,
+        bestTimeStops: typeof parsed.bestTimeStops === 'number' ? parsed.bestTimeStops : 0,
         livery:
-          parsed.livery && parsed.livery in LIVERIES
-            ? parsed.livery
-            : 'nusantara',
+          parsed.livery && parsed.livery in LIVERIES ? parsed.livery : 'nusantara',
         weather:
           parsed.weather && parsed.weather in WEATHER_PRESETS
             ? parsed.weather
             : 'sunset',
+        missionMode:
+          parsed.missionMode && parsed.missionMode in MISSION_MODES
+            ? parsed.missionMode
+            : 'free',
+        quality:
+          parsed.quality === 'ultra' || parsed.quality === 'high'
+            ? parsed.quality
+            : 'ultra',
         muted: Boolean(parsed.muted),
       };
     }
@@ -241,8 +331,11 @@ export function loadProgress(): PersistedProgress {
     totalKm: 0,
     totalFareRp: 0,
     bestRunKm: 0,
+    bestTimeStops: 0,
     livery: 'nusantara',
     weather: 'sunset',
+    missionMode: 'free',
+    quality: 'ultra',
     muted: false,
   };
 }
@@ -257,4 +350,11 @@ export function saveProgress(p: PersistedProgress): void {
 
 export function formatRupiah(amount: number): string {
   return 'Rp ' + Math.round(amount).toLocaleString('id-ID');
+}
+
+export function formatTimeSec(sec: number): string {
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const rem = s % 60;
+  return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
 }
